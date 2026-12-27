@@ -150,7 +150,22 @@ python3 scripts/prep.py pick --domain "Agentic AI" --priority P0 -n 5
 
 # Generate a 14-day P0-first sprint checklist (new-grad | backend | ai-engineer | staff)
 python3 scripts/prep.py plan --role ai-engineer --days 14 --out sde-prep-progress.md
+
+# Score your P0 readiness progress with an ASCII breakdown
+python3 scripts/prep.py score --file sde-prep-progress.md
 ```
+
+---
+
+## Why `crack-sde-skill` vs. Generic Prompts
+
+| Dimension | Generic LLM Prompt | `crack-sde-skill` |
+|---|---|---|
+| **Curriculum** | Random, unprioritized topics | **699+ topics across 15 domains**, strictly `P0`/`P1`/`P2` prioritized |
+| **Mock Style** | Spoils answers or dumps walls of text | **1-phase-at-a-time Socratic loop** + `0–4` Scorecard |
+| **Multi-Agent** | Single voice | **Swarm Panel** (`interviewer` + `bar-raiser` + `shadow-grader`) |
+| **Company Calibration** | One-size-fits-all | Tuned for **Frontier AI Labs**, **Big Tech / FAANG**, and **High-Growth Startups** |
+| **Context Efficiency** | Bloated system prompt | **Progressive disclosure** (99-line `SKILL.md` + on-demand modules + `prep.py` CLI) |
 
 ---
 

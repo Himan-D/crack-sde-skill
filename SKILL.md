@@ -93,7 +93,8 @@ Load only what the current task needs:
 - `references/mock-interview-rubrics.md` — Interviewer rules, 0–4 rubric, and scorecard template.
 - `references/swarm-orchestration.md` — Multi-agent swarm topologies (Panel, Parallel Cram, Adversarial Review).
 - `references/tracks-and-prompts.md` — Role-weighted tracks (`new-grad`, `backend`, `ai-engineer`, `staff`) & copy-paste swarm prompts.
-- `scripts/prep.py` — Zero-dependency CLI (`stats`, `pick`, `plan`) to sample `P0` drills or generate `sde-prep-progress.md`.
+- `references/company-loops.md` — Company-calibrated loops (Frontier AI Labs, Big Tech/FAANG, High-Growth Startups).
+- `scripts/prep.py` — Zero-dependency CLI (`stats`, `pick`, `plan`, `score`) to sample `P0` drills or track `sde-prep-progress.md`.
 - `references/domains/01-agentic-ai-llm.md` — Domain 1 (Agentic AI, LLM Engineering & AI System Design).
 - `references/domains/02-algorithms-and-dsa.md` — Domains 2, 4, 9 (Algorithms, Data Structures, Problem-Solving).
 - `references/domains/03-system-design-and-arch.md` — Domains 6, 12, 13 (LLD/OOD, System Architecture, System Design).

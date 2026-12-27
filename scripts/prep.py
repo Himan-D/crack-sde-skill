@@ -142,6 +142,40 @@ def cmd_plan(args):
         print(output)
 
 
+def cmd_score(args):
+    path = Path(args.file)
+    if not path.exists():
+        print(f"Progress file not found: {path}")
+        return
+    done = todo = 0
+    by_domain = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^\s*-\s*\[([ xX])\]\s+.*?—\s+_(.+?)_\s*$", line)
+        if not m:
+            continue
+        is_done = m.group(1).lower() == "x"
+        dom = m.group(2)
+        by_domain.setdefault(dom, [0, 0])
+        if is_done:
+            done += 1
+            by_domain[dom][0] += 1
+        else:
+            todo += 1
+            by_domain[dom][1] += 1
+    total = done + todo
+    if total == 0:
+        print("No checklist items found.")
+        return
+    pct = (done / total) * 100
+    filled = int(pct // 5)
+    bar = "#" * filled + "-" * (20 - filled)
+    print(f"Overall P0 Readiness: [{bar}] {done}/{total} ({pct:.1f}%)\n")
+    for dom, (d_cnt, t_cnt) in sorted(by_domain.items()):
+        dtot = d_cnt + t_cnt
+        dpct = (d_cnt / dtot) * 100
+        print(f"  {dom:<52} {d_cnt:>3}/{dtot:<3} ({dpct:5.1f}%)")
+
+
 def main():
     parser = argparse.ArgumentParser(description="crack-sde-skill roadmap CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -159,6 +193,10 @@ def main():
     p_plan.add_argument("--days", type=int, default=14)
     p_plan.add_argument("--out", help="Optional output markdown path")
     p_plan.set_defaults(func=cmd_plan)
+
+    p_score = sub.add_parser("score", help="Score P0 readiness from sde-prep-progress.md")
+    p_score.add_argument("--file", default="sde-prep-progress.md", help="Progress markdown path")
+    p_score.set_defaults(func=cmd_score)
 
     args = parser.parse_args()
     args.func(args)
