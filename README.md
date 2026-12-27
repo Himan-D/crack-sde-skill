@@ -144,6 +144,9 @@ Both you and your AI agent can run `prep.py` from any workspace without loading 
 ```bash
 SKILL_DIR="${SKILL_DIR:-$HOME/.agents/skills/crack-sde}" # or ~/.claude/skills/crack-sde
 
+# 10-minute daily warmup (1 DSA P0 + 1 Design/AI P0 + 1 Behavioral STAR)
+python3 "$SKILL_DIR/scripts/prep.py" daily --role backend
+
 # View exact P0/P1/P2 counts across all 15 domains (add --json for agents)
 python3 "$SKILL_DIR/scripts/prep.py" stats
 

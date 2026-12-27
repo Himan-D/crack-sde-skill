@@ -95,9 +95,10 @@ Load only what the current task needs:
 - `references/swarm-orchestration.md` — Multi-agent swarm topologies (Panel, Parallel Cram, Adversarial Review).
 - `references/tracks-and-prompts.md` — Role-weighted tracks (`new-grad`, `backend`, `ai-engineer`, `staff`) & copy-paste swarm prompts.
 - `references/company-loops.md` — Company-calibrated loops (Frontier AI Labs, Big Tech/FAANG, High-Growth Startups).
-- `references/ddia-and-sysdesign-distilled.md` — Distilled DDIA chapter mental models & classic System Design blueprints.
+- `references/ddia-and-sysdesign-distilled.md` — Deep DDIA & System Design playbook (Storage, Transactions, Fencing Tokens, Outbox, Cache Stampede).
+- `references/production-coding-patterns.md` — 8 bug-free Coding & Concurrency templates (Binary Search, Sliding Window, Monotonic Stack, Topo Sort, DSU, Token Bucket, LRU, Retry+Jitter).
 - `references/cheatsheets.md` — Latency/QPS/LLM token math & DSA pattern trigger table.
-- `scripts/prep.py` — Zero-dependency CLI (`stats`, `pick`, `plan`, `score`, `drill`) with `--json` support.
+- `scripts/prep.py` — Zero-dependency CLI (`daily`, `stats`, `pick`, `plan`, `score`, `drill`) with `--json` support.
 - `references/domains/01-agentic-ai-llm.md` — Domain 1 (Agentic AI, LLM Engineering & AI System Design).
 - `references/domains/02-algorithms-and-dsa.md` — Domains 2, 4, 9 (Algorithms, Data Structures, Problem-Solving).
 - `references/domains/03-system-design-and-arch.md` — Domains 6, 12, 13 (LLD/OOD, System Architecture, System Design).

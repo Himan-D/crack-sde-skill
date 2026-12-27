@@ -30,7 +30,8 @@ jobs:
       - name: Test prep.py CLI
         run: |
           python3 scripts/prep.py stats --json | python3 -m json.tool > /dev/null
-          python3 scripts/prep.py pick --domain "Agentic AI" --priority P0 -n 3 --json | python3 -m json.tool > /dev/null
+          python3 scripts/prep.py daily --role ai-engineer --json | python3 -m json.tool > /dev/null
+          python3 scripts/prep.py pick --domain "System Design" --priority P0 -n 3 --json | python3 -m json.tool > /dev/null
           python3 scripts/prep.py plan --role ai-engineer --days 7 --out /tmp/plan.md
           python3 scripts/prep.py score --file /tmp/plan.md
           test -s /tmp/plan.md

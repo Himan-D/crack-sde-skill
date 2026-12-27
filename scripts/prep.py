@@ -246,6 +246,61 @@ def cmd_score(args):
         print(f"  {dom:<52} {d_cnt:>3}/{dtot:<3} ({dpct:5.1f}%)")
 
 
+STAR_CATEGORIES = [
+    "1. Ownership & Bias for Action",
+    "2. Conflict & Disagree/Commit",
+    "3. Failure, Outage & Postmortem",
+    "4. Ambiguity & Scoping",
+    "5. Trade-offs & Tech Debt",
+    "6. Influence & Mentorship",
+]
+
+
+def cmd_daily(args):
+    domains = {d["name"]: d for d in load_domains()}
+    dsa_names = ["2. Algorithms", "4. Data Structures", "9. Problem-solving and Coding"]
+    sys_names = (
+        ["1. Agentic AI, LLM Engineering, and AI System Design", "13. System Design"]
+        if args.role == "ai-engineer"
+        else ["13. System Design", "5. Databases", "12. System Architecture"]
+    )
+    dsa_pool = [
+        (n, i["title"])
+        for n in dsa_names
+        if n in domains
+        for i in domains[n]["items"]
+        if not i["is_header"] and i["priority"] == "P0"
+    ]
+    sys_pool = [
+        (n, i["title"])
+        for n in sys_names
+        if n in domains
+        for i in domains[n]["items"]
+        if not i["is_header"] and i["priority"] == "P0"
+    ]
+    dsa_pick = random.choice(dsa_pool)
+    sys_pick = random.choice(sys_pool)
+    star_pick = random.choice(STAR_CATEGORIES)
+    if getattr(args, "json", False):
+        print(
+            json.dumps(
+                {
+                    "role": args.role,
+                    "dsa": {"domain": dsa_pick[0], "topic": dsa_pick[1]},
+                    "design_or_ai": {"domain": sys_pick[0], "topic": sys_pick[1]},
+                    "behavioral_star": star_pick,
+                },
+                indent=2,
+            )
+        )
+        return
+    print(f"=== 10-Min Daily Warmup ({args.role}) ===")
+    print(f"1. [Coding/DSA P0]   {dsa_pick[1]}  ({dsa_pick[0]})")
+    print(f"2. [Design/AI P0]    {sys_pick[1]}  ({sys_pick[0]})")
+    print(f"3. [Behavioral STAR] {star_pick}")
+    print("\nTip: Pitch each in 1-2 min, state 1 failure mode, then check weak-spots.md.")
+
+
 def main():
     parser = argparse.ArgumentParser(description="crack-sde-skill roadmap CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -277,6 +332,11 @@ def main():
     p_score = sub.add_parser("score", help="Score P0 readiness from sde-prep-progress.md")
     p_score.add_argument("--file", default="sde-prep-progress.md", help="Progress markdown path")
     p_score.set_defaults(func=cmd_score)
+
+    p_daily = sub.add_parser("daily", help="10-minute daily warmup (1 DSA + 1 Design/AI + 1 STAR)")
+    p_daily.add_argument("--role", default="backend", choices=sorted(ROLE_DOMAINS.keys()))
+    p_daily.add_argument("--json", action="store_true", help="Output JSON")
+    p_daily.set_defaults(func=cmd_daily)
 
     args = parser.parse_args()
     args.func(args)
