@@ -1,9 +1,9 @@
 ---
 name: crack-sde
-description: Turn any AI coding agent into an interactive SDE, Backend, System Design, and Agentic AI interview coach. Use this skill whenever the user mentions SDE interview prep, coding interviews, mock interviews, system design practice, low-level design (LLD/OOD), DSA study plans, Agentic AI / LLM engineering interviews, interview readiness assessment, or asks to quiz, drill, or build a prep roadmap for software engineering roles—even if they don't explicitly ask for a skill.
+description: Turn any AI coding agent (or a swarm of agents) into an interactive SDE, Backend, System Design, and Agentic AI interview coach. Use this skill whenever the user mentions SDE interview prep, coding interviews, mock interviews, system design practice, low-level design (LLD/OOD), DSA study plans, Agentic AI / LLM engineering interviews, interview readiness assessment, panel interviews, or asks to quiz, drill, review solutions, or build a prep roadmap for software engineering roles—even if they don't explicitly ask for a skill.
 ---
 
-# Crack SDE — Universal Interview Coach & Prep OS
+# Crack SDE — Universal Interview Coach & Swarm Prep OS
 
 An interactive, priority-driven Software Development Engineer (SDE) interview coaching skill distilled from [aasthas2022/SDE-Interview-and-Prep-Roadmap](https://github.com/aasthas2022/SDE-Interview-and-Prep-Roadmap) (15 domains, 699+ topics, `P0`/`P1`/`P2` prioritized).
 
@@ -19,6 +19,7 @@ Detect what the user wants and enter the matching mode immediately:
 | "Mock interview me", "Run a system design / coding / AI interview" | **2. Mock Interview** | Load `references/mock-interview-rubrics.md`, run timed Socratic loop |
 | "Explain X", "Drill me on Y", "Quiz me on databases / RAG / DP" | **3. Concept & Trade-off Drill** | Teach in 6-part interview framing + ask 2 follow-up traps |
 | "Track my progress", "Mark X done", "What's left?" | **4. Progress Tracker** | Read/update `sde-prep-progress.md` in workspace |
+| "Panel interview", "Use a swarm", "Cram 3 domains", "Roast my design/code" | **5. Swarm Panel & Parallel Prep** | Load `references/swarm-orchestration.md`, fan out specialist workers |
 
 Before diving into a specific domain's topics, read `references/domains-index.md` and load **only** the relevant file under `references/domains/` to keep context lean.
 
@@ -74,11 +75,23 @@ If the user asks to track progress across sessions:
 
 ---
 
+## Mode 5: Swarm Panel & Parallel Prep
+
+When the user asks for a **panel interview**, **multi-domain cram**, or **adversarial code/design review** (or when your runtime supports subagents/swarms):
+- Read `references/swarm-orchestration.md`.
+- **Panel Mock**: Spawn `interviewer` + `bar-raiser` + `shadow-grader` so questioning stays clean while grading and follow-up traps run in parallel.
+- **Parallel Domain Cram**: Fan out 1 worker per domain (`references/domains/*.md`), then merge into one `P0`-first study kit.
+- **Adversarial Review**: Spawn `edge-case-breaker` + `complexity-cost-auditor` in parallel on user code/designs.
+- Single-agent fallback: execute the exact same roles in labeled passes.
+
+---
+
 ## References (Progressive Disclosure)
 
 Load only what the current task needs:
 - `references/domains-index.md` — 15-domain overview, priority counts, and file routing.
 - `references/mock-interview-rubrics.md` — Interviewer rules, 0–4 rubric, and scorecard template.
+- `references/swarm-orchestration.md` — Multi-agent swarm topologies (Panel, Parallel Cram, Adversarial Review).
 - `references/domains/01-agentic-ai-llm.md` — Domain 1 (Agentic AI, LLM Engineering & AI System Design).
 - `references/domains/02-algorithms-and-dsa.md` — Domains 2, 4, 9 (Algorithms, Data Structures, Problem-Solving).
 - `references/domains/03-system-design-and-arch.md` — Domains 6, 12, 13 (LLD/OOD, System Architecture, System Design).

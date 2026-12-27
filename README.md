@@ -39,6 +39,23 @@ Most LLMs are passive textbooks—they dump walls of text when you ask for inter
 | **2. Mock Interview** | *"Mock interview me on System Design / DSA / Agentic AI"* | Runs a timed, **one-phase-at-a-time Socratic loop** (no solution spoilers) + ends with a `0–4` Scorecard |
 | **3. Concept & Trade-off Drill** | *"Drill me on ACID isolation / LangGraph / Sliding Window"* | Teaches in 6-part interview framing (1–2 min pitch, when *not* to use, trade-offs, failure modes, code/diagram) + **2 follow-up traps** |
 | **4. Progress Tracker** | *"Track my prep"* / *"Mark Consistent Hashing done"* | Maintains `sde-prep-progress.md` and blocks marking a topic done until you pass `3+` on the readiness rubric |
+| **5. Swarm Panel & Parallel Prep** | *"Run a panel interview"* / *"Cram 3 domains"* / *"Roast my design"* | Spawns specialist subagents (`interviewer` + `bar-raiser` + `shadow-grader`, or parallel domain crammers & adversarial reviewers) |
+
+---
+
+## Multi-Agent Swarm Mode (Built-In)
+
+Real interviews aren't 1-on-1 textbook chats—and neither is `crack-sde`. On any agent runtime that supports subagents or swarms (Claude Code, Codex, Antigravity `/swarm`, OpenCode, etc.), `crack-sde` fans out into **3 specialist swarm topologies** (and degrades gracefully to labeled passes on single-agent chat):
+
+```text
+                  ┌──► interviewer     (live Socratic loop, 1 phase at a time)
+  Lead Coach ─────┼──► bar-raiser      (injects Senior/Staff traps & scale spikes)
+                  └──► shadow-grader   (silent 0–4 scoring + P0 gap mapping)
+```
+
+1. **Full-Loop Interview Panel**: `interviewer` + `bar-raiser` + `shadow-grader` run in parallel so your live loop stays crisp while every turn is silently graded and pressure-tested.
+2. **Parallel Domain Cram**: Fans out 1 worker per domain (`references/domains/*.md`) to generate `P0` cheat sheets concurrently, then merges them into one prioritized sprint.
+3. **Adversarial Solution Review**: Spawns `edge-case-breaker` + `complexity-cost-auditor` in parallel to tear apart your code, SQL, or architecture before an interviewer does.
 
 ---
 
@@ -89,11 +106,11 @@ Topics are split into **5 progressive-disclosure reference files** so your agent
 
 ## Copy-Paste Prompts to Try Right Away
 
+- *"Run a panel interview with a bar-raiser and shadow grader for Senior Backend System Design."*
+- *"Use a swarm to cram P0 topics across Databases, System Design, and Agentic AI for an interview in 5 days."*
+- *"Roast this rate-limiter design with an edge-case breaker and a complexity/cost auditor."*
 - *"Assess my readiness for an SDE-2 Backend interview in 3 weeks and build a P0-first study plan."*
 - *"Run a 45-min DSA mock interview. Don't tell me the pattern upfront."*
-- *"Drill me on Database Isolation Levels + MVCC, then hit me with 2 follow-up traps."*
-- *"Mock interview me on designing a multi-agent research workflow with human-in-the-loop approvals."*
-- *"Quiz me on Low-Level Design: design a rate limiter with extensible strategies."*
 
 ---
 
