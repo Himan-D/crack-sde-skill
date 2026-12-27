@@ -64,7 +64,7 @@ Paste [`SKILL.md`](SKILL.md) (or its raw URL) into any chat and say:
 
 ## What It Turns Your Agent Into
 
-Most LLMs are passive textbooks—they dump walls of text when you ask for interview prep. **`crack-sde`** forces your agent into 4 strict coaching modes:
+Most LLMs are passive textbooks—they dump walls of text when you ask for interview prep. **`crack-sde`** forces your agent into **5 strict coaching modes**:
 
 | Mode | Trigger Examples | What the Agent Does |
 |---|---|---|
@@ -139,23 +139,25 @@ Topics are split into **5 progressive-disclosure reference files** so your agent
 
 ## Zero-Dependency Prep CLI (`scripts/prep.py`)
 
-Both you and your AI agent can run `scripts/prep.py` directly without loading 699 topics into context:
+Both you and your AI agent can run `prep.py` from any workspace without loading 699 topics into context:
 
 ```bash
+SKILL_DIR="${SKILL_DIR:-$HOME/.agents/skills/crack-sde}" # or ~/.claude/skills/crack-sde
+
 # View exact P0/P1/P2 counts across all 15 domains (add --json for agents)
-python3 scripts/prep.py stats
+python3 "$SKILL_DIR/scripts/prep.py" stats
 
-# Pick 5 random P0 drill topics in Agentic AI
-python3 scripts/prep.py pick --domain "Agentic AI" --priority P0 -n 5 --json
+# Pick 5 random P0 drill topics in System Design (exact domain match!)
+python3 "$SKILL_DIR/scripts/prep.py" pick --domain "System Design" --priority P0 -n 5 --json
 
-# Run an interactive 0-4 flashcard readiness drill in your terminal
-python3 scripts/prep.py drill --domain "System Design" --priority P0 -n 5
+# Run an interactive 0-4 flashcard readiness drill and save <3 weak spots
+python3 "$SKILL_DIR/scripts/prep.py" drill --domain "System Design" --priority P0 -n 5 --weak-out weak-spots.md
 
 # Generate a 14-day P0-first sprint checklist (new-grad | backend | ai-engineer | staff)
-python3 scripts/prep.py plan --role ai-engineer --days 14 --out sde-prep-progress.md
+python3 "$SKILL_DIR/scripts/prep.py" plan --role ai-engineer --days 14 --out sde-prep-progress.md
 
 # Score your P0 readiness progress with an ASCII breakdown
-python3 scripts/prep.py score --file sde-prep-progress.md
+python3 "$SKILL_DIR/scripts/prep.py" score --file sde-prep-progress.md
 ```
 
 ---
@@ -187,6 +189,9 @@ python3 scripts/prep.py score --file sde-prep-progress.md
 
 ## Copy-Paste Prompts to Try Right Away
 
+- *"Give me a 10-min daily warmup on my weak spots or 2 random P0s."*
+- *"Here's a job description + my resume — which P0 topics am I missing?"*
+- *"Run a Behavioral STAR mock on Ownership & Production Outages — reject vague 'we' answers."*
 - *"Run a panel interview with a bar-raiser and shadow grader for Senior Backend System Design."*
 - *"Use a swarm to cram P0 topics across Databases, System Design, and Agentic AI for an interview in 5 days."*
 - *"Roast this rate-limiter design with an edge-case breaker and a complexity/cost auditor."*

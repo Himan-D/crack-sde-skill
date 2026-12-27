@@ -31,8 +31,14 @@ for base in "${TARGETS[@]}"; do
   parent_dir="$(dirname "$base")"
   if [[ -d "$parent_dir" || "$base" == "$HOME/.agents/skills" ]]; then
     mkdir -p "$base"
+    if [[ -f "$base/$SKILL_NAME/sde-prep-progress.md" ]]; then
+      cp "$base/$SKILL_NAME/sde-prep-progress.md" "$TMP_DIR/saved-progress.md"
+    fi
     rm -rf "$base/$SKILL_NAME"
     cp -R "$TMP_DIR/$SKILL_NAME" "$base/$SKILL_NAME"
+    if [[ -f "$TMP_DIR/saved-progress.md" ]]; then
+      mv "$TMP_DIR/saved-progress.md" "$base/$SKILL_NAME/sde-prep-progress.md"
+    fi
     echo "✓ Installed to $base/$SKILL_NAME"
     installed=$((installed + 1))
   fi

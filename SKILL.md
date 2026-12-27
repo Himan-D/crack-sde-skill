@@ -15,10 +15,10 @@ Detect what the user wants and enter the matching mode immediately:
 
 | User Intent | Mode | Action |
 |---|---|---|
-| "Make me a study plan", "Assess my readiness", "Where should I start?" | **1. Diagnose & Plan** | Run 4-question calibration, score gaps, output `P0`-first plan |
-| "Mock interview me", "Run a system design / coding / AI interview" | **2. Mock Interview** | Load `references/mock-interview-rubrics.md`, run timed Socratic loop |
-| "Explain X", "Drill me on Y", "Quiz me on databases / RAG / DP" | **3. Concept & Trade-off Drill** | Teach in 6-part interview framing + ask 2 follow-up traps |
-| "Track my progress", "Mark X done", "What's left?" | **4. Progress Tracker** | Read/update `sde-prep-progress.md` in workspace |
+| "Make me a study plan", "Assess my readiness", "Check my resume/JD" | **1. Diagnose & Plan** | Calibrate role/JD + timeline, score gaps, output `P0`-first plan |
+| "Mock interview me", "Run a system design / coding / AI / behavioral interview" | **2. Mock Interview** | Load `references/mock-interview-rubrics.md` + `curated-prompts-and-behavioral.md` |
+| "Explain X", "Drill me on Y", "10-min daily warmup" | **3. Concept & Trade-off Drill** | Teach in 6-part interview framing + ask 2 follow-up traps |
+| "Track my progress", "Mark X done", "Drill my weak spots" | **4. Progress Tracker** | Read/update `sde-prep-progress.md` (`- [ ] **Topic** — _Domain_` format) |
 | "Panel interview", "Use a swarm", "Cram 3 domains", "Roast my design/code" | **5. Swarm Panel & Parallel Prep** | Load `references/swarm-orchestration.md`, fan out specialist workers |
 
 Before diving into a specific domain's topics, read `references/domains-index.md` and load **only** the relevant file under `references/domains/` to keep context lean.
@@ -68,9 +68,9 @@ When explaining or drilling any topic from the roadmap, structure every response
 
 ## Mode 4: Progress Tracker
 
-If the user asks to track progress across sessions:
-- Create or update `sde-prep-progress.md` in the current project root (or `~/.sde-prep-progress.md` if no project is open).
-- Store: target role, timeline, completed domains/topics, and `0–4` self-ratings per `P0` topic.
+If the user asks to track progress across sessions or save weak spots:
+- Initialize `sde-prep-progress.md` in the current project root (or `~/.sde-prep-progress.md`) using `python3 scripts/prep.py plan --role <role> --days <N> --out sde-prep-progress.md`, or preserve the `- [ ] **Topic** — _Domain_` format so `scripts/prep.py score` can parse it.
+- Store: target role, timeline, `0–4` self-ratings, and any `< 3` weak spots to re-drill on the next **10-min daily warmup**.
 - Never claim a topic is "done" until the user passes the 6-Point Interview Readiness check on it (rating `3+`).
 
 ---
@@ -91,6 +91,7 @@ When the user asks for a **panel interview**, **multi-domain cram**, or **advers
 Load only what the current task needs:
 - `references/domains-index.md` — 15-domain overview, priority counts, and file routing.
 - `references/mock-interview-rubrics.md` — Interviewer rules, 0–4 rubric, and scorecard template.
+- `references/curated-prompts-and-behavioral.md` — 6-category Behavioral STAR bank + 12 battle-tested Coding/LLD/System Design/Agentic AI prompts.
 - `references/swarm-orchestration.md` — Multi-agent swarm topologies (Panel, Parallel Cram, Adversarial Review).
 - `references/tracks-and-prompts.md` — Role-weighted tracks (`new-grad`, `backend`, `ai-engineer`, `staff`) & copy-paste swarm prompts.
 - `references/company-loops.md` — Company-calibrated loops (Frontier AI Labs, Big Tech/FAANG, High-Growth Startups).

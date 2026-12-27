@@ -71,37 +71,53 @@ def load_domains():
     return domains
 
 
+def filter_domains(domains, query):
+    if not query:
+        return domains
+    q = query.strip().lower()
+    # 1. Exact domain number match (e.g. "13")
+    if q.isdigit():
+        exact_num = [d for d in domains if d["name"].split(".")[0] == q]
+        if exact_num:
+            return exact_num
+    # 2. Exact title match after stripping "<num>. " (e.g. "System Design")
+    exact_title = [d for d in domains if re.sub(r"^\d+\.\s*", "", d["name"]).lower() == q]
+    if exact_title:
+        return exact_title
+    # 3. Substring fallback
+    return [d for d in domains if q in d["name"].lower()]
+
+
 def cmd_stats(args):
     domains = load_domains()
     rows = []
     total = p0 = p1 = p2 = 0
     for d in sorted(domains, key=lambda x: int(x["name"].split(".")[0])):
-        c = len(d["items"])
-        c0 = sum(1 for i in d["items"] if i["priority"] == "P0")
-        c1 = sum(1 for i in d["items"] if i["priority"] == "P1")
-        c2 = sum(1 for i in d["items"] if i["priority"] == "P2")
+        leaves = [i for i in d["items"] if not i["is_header"]]
+        c = len(leaves)
+        c0 = sum(1 for i in leaves if i["priority"] == "P0")
+        c1 = sum(1 for i in leaves if i["priority"] == "P1")
+        c2 = sum(1 for i in leaves if i["priority"] == "P2")
         total += c
         p0 += c0
         p1 += c1
         p2 += c2
-        rows.append({"domain": d["name"], "items": c, "P0": c0, "P1": c1, "P2": c2})
+        rows.append({"domain": d["name"], "topics": c, "P0": c0, "P1": c1, "P2": c2})
     if getattr(args, "json", False):
-        print(json.dumps({"total": {"items": total, "P0": p0, "P1": p1, "P2": p2}, "domains": rows}, indent=2))
+        print(json.dumps({"total": {"topics": total, "P0": p0, "P1": p1, "P2": p2}, "domains": rows}, indent=2))
         return
-    print(f"{'Domain':<52} {'Items':>5} {'P0':>4} {'P1':>4} {'P2':>4}")
-    print("-" * 73)
+    print(f"{'Domain':<52} {'Topics':>6} {'P0':>4} {'P1':>4} {'P2':>4}")
+    print("-" * 74)
     for r in rows:
-        print(f"{r['domain'][:51]:<52} {r['items']:>5} {r['P0']:>4} {r['P1']:>4} {r['P2']:>4}")
-    print("-" * 73)
-    print(f"{'TOTAL':<52} {total:>5} {p0:>4} {p1:>4} {p2:>4}")
+        print(f"{r['domain'][:51]:<52} {r['topics']:>6} {r['P0']:>4} {r['P1']:>4} {r['P2']:>4}")
+    print("-" * 74)
+    print(f"{'TOTAL':<52} {total:>6} {p0:>4} {p1:>4} {p2:>4}")
 
 
 def cmd_pick(args):
-    domains = load_domains()
+    domains = filter_domains(load_domains(), args.domain)
     pool = []
     for d in domains:
-        if args.domain and args.domain.lower() not in d["name"].lower():
-            continue
         for item in d["items"]:
             if item["is_header"]:
                 continue
@@ -120,11 +136,9 @@ def cmd_pick(args):
 
 
 def cmd_drill(args):
-    domains = load_domains()
+    domains = filter_domains(load_domains(), args.domain)
     pool = []
     for d in domains:
-        if args.domain and args.domain.lower() not in d["name"].lower():
-            continue
         for item in d["items"]:
             if not item["is_header"] and item["priority"] == args.priority.upper():
                 pool.append((d["name"], item["title"]))
@@ -151,6 +165,12 @@ def cmd_drill(args):
         print("\nTopics below interview-ready bar (< 3) — drill these next:")
         for title, dom, score in weak:
             print(f"  - [{score}/4] {title} ({dom})")
+        if getattr(args, "weak_out", None):
+            out_path = Path(args.weak_out)
+            existing = out_path.read_text(encoding="utf-8") if out_path.exists() else "# Weak Spots to Re-Drill\n"
+            lines = [f"- [ ] **{t}** (scored {s}/4) — _{d}_" for t, d, s in weak]
+            out_path.write_text(existing.rstrip() + "\n" + "\n".join(lines) + "\n", encoding="utf-8")
+            print(f"Saved {len(weak)} weak spot(s) to {out_path}")
     else:
         print("\nAll drilled topics scored 3+ (Interview-Ready)!")
 
@@ -190,6 +210,10 @@ def cmd_plan(args):
 
 def cmd_score(args):
     path = Path(args.file)
+    if not path.exists() and args.file == "sde-prep-progress.md":
+        home_path = Path.home() / ".sde-prep-progress.md"
+        if home_path.exists():
+            path = home_path
     if not path.exists():
         print(f"Progress file not found: {path}")
         return
@@ -238,9 +262,10 @@ def main():
     p_pick.set_defaults(func=cmd_pick)
 
     p_drill = sub.add_parser("drill", help="Interactive 0-4 readiness flashcard drill")
-    p_drill.add_argument("--domain", help="Filter by domain substring")
+    p_drill.add_argument("--domain", help="Filter by domain number, exact name, or substring")
     p_drill.add_argument("--priority", default="P0", choices=["P0", "P1", "P2"])
     p_drill.add_argument("-n", type=int, default=5, help="Number of topics")
+    p_drill.add_argument("--weak-out", help="Optional markdown file to append <3 weak spots")
     p_drill.set_defaults(func=cmd_drill)
 
     p_plan = sub.add_parser("plan", help="Generate a P0-first sprint plan")
