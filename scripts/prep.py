@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Zero-dependency CLI for crack-sde-skill: stats, topic picker, and sprint planner."""
+
+import argparse
+import random
+import re
+from pathlib import Path
+
+DOMAINS_DIR = Path(__file__).resolve().parent.parent / "references" / "domains"
+
+ROLE_DOMAINS = {
+    "new-grad": [
+        "2. Algorithms",
+        "4. Data Structures",
+        "9. Problem-solving and Coding",
+        "6. Low-Level Design & Object-Oriented Design",
+        "5. Databases",
+    ],
+    "backend": [
+        "5. Databases",
+        "13. System Design",
+        "12. System Architecture",
+        "6. Low-Level Design & Object-Oriented Design",
+        "14. Testing, Reliability & Observability",
+        "11. Security Engineering & Authentication",
+        "2. Algorithms",
+        "4. Data Structures",
+    ],
+    "ai-engineer": [
+        "1. Agentic AI, LLM Engineering, and AI System Design",
+        "13. System Design",
+        "14. Testing, Reliability & Observability",
+        "5. Databases",
+        "2. Algorithms",
+    ],
+    "staff": [
+        "13. System Design",
+        "12. System Architecture",
+        "1. Agentic AI, LLM Engineering, and AI System Design",
+        "3. Cloud, DevOps & Infrastructure",
+        "11. Security Engineering & Authentication",
+        "14. Testing, Reliability & Observability",
+    ],
+}
+
+
+def load_domains():
+    domains = []
+    for path in sorted(DOMAINS_DIR.glob("*.md")):
+        current = None
+        for line in path.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^## (\d+\. .+?)\s+\(\d+ items:", line)
+            if m:
+                current = {"name": m.group(1), "file": path.name, "items": []}
+                domains.append(current)
+                continue
+            if current and re.match(r"^\s*-\s*\[[ xX]\]\s+", line):
+                prio = "P1"
+                for p in ("P0", "P1", "P2"):
+                    if f"[{p}]" in line:
+                        prio = p
+                        break
+                text = re.sub(r"^\s*-\s*\[[ xX]\]\s+", "", line)
+                text = re.sub(r"\s*\[P[012]\]\s*", "", text).strip()
+                is_header = text.startswith("**") and text.endswith("**")
+                clean_text = text.strip("*")
+                current["items"].append(
+                    {"title": clean_text, "priority": prio, "is_header": is_header}
+                )
+    return domains
+
+
+def cmd_stats(_args):
+    domains = load_domains()
+    total = p0 = p1 = p2 = 0
+    print(f"{'Domain':<52} {'Items':>5} {'P0':>4} {'P1':>4} {'P2':>4}")
+    print("-" * 73)
+    for d in sorted(domains, key=lambda x: int(x["name"].split(".")[0])):
+        c = len(d["items"])
+        c0 = sum(1 for i in d["items"] if i["priority"] == "P0")
+        c1 = sum(1 for i in d["items"] if i["priority"] == "P1")
+        c2 = sum(1 for i in d["items"] if i["priority"] == "P2")
+        total += c
+        p0 += c0
+        p1 += c1
+        p2 += c2
+        print(f"{d['name'][:51]:<52} {c:>5} {c0:>4} {c1:>4} {c2:>4}")
+    print("-" * 73)
+    print(f"{'TOTAL':<52} {total:>5} {p0:>4} {p1:>4} {p2:>4}")
+
+
+def cmd_pick(args):
+    domains = load_domains()
+    pool = []
+    for d in domains:
+        if args.domain and args.domain.lower() not in d["name"].lower():
+            continue
+        for item in d["items"]:
+            if item["is_header"]:
+                continue
+            if args.priority and item["priority"] != args.priority.upper():
+                continue
+            pool.append((d["name"], item["priority"], item["title"]))
+    if not pool:
+        print("No matching topics found.")
+        return
+    picks = random.sample(pool, min(args.n, len(pool)))
+    for dom, prio, title in picks:
+        print(f"- [{prio}] {title}  ({dom})")
+
+
+def cmd_plan(args):
+    domains = {d["name"]: d for d in load_domains()}
+    target_names = ROLE_DOMAINS.get(args.role, ROLE_DOMAINS["backend"])
+    selected = []
+    for name in target_names:
+        d = domains.get(name)
+        if not d:
+            continue
+        p0_items = [i["title"] for i in d["items"] if i["priority"] == "P0" and not i["is_header"]]
+        for t in p0_items:
+            selected.append((name, t))
+
+    days = max(1, args.days)
+    per_day = max(1, (len(selected) + days - 1) // days)
+    lines = [
+        f"# SDE Prep Sprint — {args.role} ({days} days, {len(selected)} P0 topics)\n",
+        "Target **3+ / 4** on the Interview Readiness Scale before checking off any topic.\n",
+    ]
+    for day in range(days):
+        chunk = selected[day * per_day : (day + 1) * per_day]
+        if not chunk:
+            break
+        lines.append(f"\n## Day {day + 1}")
+        for dom, topic in chunk:
+            lines.append(f"- [ ] **{topic}** — _{dom}_")
+    output = "\n".join(lines) + "\n"
+    if args.out:
+        Path(args.out).write_text(output, encoding="utf-8")
+        print(f"Wrote {len(selected)} P0 topics across {days} days to {args.out}")
+    else:
+        print(output)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="crack-sde-skill roadmap CLI")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("stats", help="Show domain and P0/P1/P2 counts").set_defaults(func=cmd_stats)
+
+    p_pick = sub.add_parser("pick", help="Pick random drill topics")
+    p_pick.add_argument("--domain", help="Filter by domain substring")
+    p_pick.add_argument("--priority", default="P0", choices=["P0", "P1", "P2"])
+    p_pick.add_argument("-n", type=int, default=5, help="Number of topics")
+    p_pick.set_defaults(func=cmd_pick)
+
+    p_plan = sub.add_parser("plan", help="Generate a P0-first sprint plan")
+    p_plan.add_argument("--role", default="backend", choices=sorted(ROLE_DOMAINS.keys()))
+    p_plan.add_argument("--days", type=int, default=14)
+    p_plan.add_argument("--out", help="Optional output markdown path")
+    p_plan.set_defaults(func=cmd_plan)
+
+    args = parser.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()

@@ -10,7 +10,7 @@
   - [ ] Human-in-the-loop reviews, approvals, and escalation [P0]
   - [ ] LLM workflows vs. autonomous agents: when each is appropriate [P0]
   - [ ] Planning: task breakdown, dependency graphs, and replanning [P0]
-  - [ ] Reasoning-and-acting patterns (e.g., ReAct) and tool-use loops and tool-use loops.md>) [P0]
+  - [ ] Reasoning-and-acting patterns (e.g., ReAct) and tool-use loops [P0]
   - [ ] Reflection, critique, self-correction, and their limitations [P1]
   - [ ] Short-term context vs. persistent long-term memory [P1]
   - [ ] Stop conditions, turn budgets, iteration limits, and fallback paths [P1]

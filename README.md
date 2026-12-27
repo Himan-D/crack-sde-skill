@@ -3,6 +3,7 @@
 > **Pass one `SKILL.md` to any AI agent and turn it into a calibrated Senior SDE, System Design & Agentic AI Interview Coach.**
 
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-111827?style=flat-square)](https://agentskills.io)
+[![Validate Skill](https://github.com/Himan-D/crack-sde-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/Himan-D/crack-sde-skill/actions/workflows/validate.yml)
 [![Domains](https://img.shields.io/badge/Domains-15-2563eb?style=flat-square)](#15-domain-coverage)
 [![Topics](https://img.shields.io/badge/Topics-699%2B-059669?style=flat-square)](#15-domain-coverage)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square)](LICENSE)
@@ -101,6 +102,23 @@ Topics are split into **5 progressive-disclosure reference files** so your agent
 | 15 | Version Control System | 2 | 0 | 1 | 1 | [`05-cs-fundamentals.md`](references/domains/05-cs-fundamentals.md) |
 
 *(829 checklist items = 130 sub-category headers + 699 leaf topics.)*
+
+---
+
+## Zero-Dependency Prep CLI (`scripts/prep.py`)
+
+Both you and your AI agent can run `scripts/prep.py` directly without loading 699 topics into context:
+
+```bash
+# View exact P0/P1/P2 counts across all 15 domains
+python3 scripts/prep.py stats
+
+# Pick 5 random P0 drill topics in Agentic AI
+python3 scripts/prep.py pick --domain "Agentic AI" --priority P0 -n 5
+
+# Generate a 14-day P0-first sprint checklist (new-grad | backend | ai-engineer | staff)
+python3 scripts/prep.py plan --role ai-engineer --days 14 --out sde-prep-progress.md
+```
 
 ---
 
