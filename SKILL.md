@@ -95,6 +95,7 @@ Load only what the current task needs:
 - `references/swarm-orchestration.md` — Multi-agent swarm topologies (Panel, Parallel Cram, Adversarial Review).
 - `references/tracks-and-prompts.md` — Role-weighted tracks (`new-grad`, `backend`, `ai-engineer`, `staff`) & copy-paste swarm prompts.
 - `references/company-loops.md` — Company-calibrated loops (Frontier AI Labs, Big Tech/FAANG, High-Growth Startups).
+- `references/ddia-and-sysdesign-distilled.md` — Distilled DDIA chapter mental models & classic System Design blueprints.
 - `references/cheatsheets.md` — Latency/QPS/LLM token math & DSA pattern trigger table.
 - `scripts/prep.py` — Zero-dependency CLI (`stats`, `pick`, `plan`, `score`, `drill`) with `--json` support.
 - `references/domains/01-agentic-ai-llm.md` — Domain 1 (Agentic AI, LLM Engineering & AI System Design).
