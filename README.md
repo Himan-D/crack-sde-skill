@@ -192,6 +192,8 @@ python3 "$SKILL_DIR/scripts/prep.py" score --file sde-prep-progress.md
 
 ## Copy-Paste Prompts to Try Right Away
 
+- *"Grill my resume projects like a Staff Engineer and map my JD gaps to P0 topics."*
+- *"Walk me through the High-Yield Grind-30 coding checklist and negotiate my offer."*
 - *"Use DDIA principles to drill me on Replication Lag, Write Skew, and Fencing Tokens with bar-raiser traps."*
 - *"Give me a 10-min daily warmup on my weak spots or 2 random P0s."*
 - *"Here's a job description + my resume — which P0 topics am I missing?"*

@@ -97,6 +97,7 @@ Load only what the current task needs:
 - `references/company-loops.md` — Company-calibrated loops (Frontier AI Labs, Big Tech/FAANG, High-Growth Startups).
 - `references/ddia-and-sysdesign-distilled.md` — Deep DDIA & System Design playbook (Storage, Transactions, Fencing Tokens, Outbox, Cache Stampede).
 - `references/production-coding-patterns.md` — 8 bug-free Coding & Concurrency templates (Binary Search, Sliding Window, Monotonic Stack, Topo Sort, DSU, Token Bucket, LRU, Retry+Jitter).
+- `references/career-loop-and-blind75-map.md` — Resume-defense interrogation, High-Yield Grind-30 problem map, Questions to Ask, and Offer Negotiation.
 - `references/cheatsheets.md` — Latency/QPS/LLM token math & DSA pattern trigger table.
 - `scripts/prep.py` — Zero-dependency CLI (`daily`, `stats`, `pick`, `plan`, `score`, `drill`) with `--json` support.
 - `references/domains/01-agentic-ai-llm.md` — Domain 1 (Agentic AI, LLM Engineering & AI System Design).
