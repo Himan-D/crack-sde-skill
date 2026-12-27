@@ -142,11 +142,14 @@ Topics are split into **5 progressive-disclosure reference files** so your agent
 Both you and your AI agent can run `scripts/prep.py` directly without loading 699 topics into context:
 
 ```bash
-# View exact P0/P1/P2 counts across all 15 domains
+# View exact P0/P1/P2 counts across all 15 domains (add --json for agents)
 python3 scripts/prep.py stats
 
 # Pick 5 random P0 drill topics in Agentic AI
-python3 scripts/prep.py pick --domain "Agentic AI" --priority P0 -n 5
+python3 scripts/prep.py pick --domain "Agentic AI" --priority P0 -n 5 --json
+
+# Run an interactive 0-4 flashcard readiness drill in your terminal
+python3 scripts/prep.py drill --domain "System Design" --priority P0 -n 5
 
 # Generate a 14-day P0-first sprint checklist (new-grad | backend | ai-engineer | staff)
 python3 scripts/prep.py plan --role ai-engineer --days 14 --out sde-prep-progress.md
@@ -154,6 +157,19 @@ python3 scripts/prep.py plan --role ai-engineer --days 14 --out sde-prep-progres
 # Score your P0 readiness progress with an ASCII breakdown
 python3 scripts/prep.py score --file sde-prep-progress.md
 ```
+
+---
+
+## Agent Compatibility Matrix
+
+| Agent / Platform | Skill Install | Swarm Panel Mode | CLI (`prep.py`) |
+|---|---|---|---|
+| **Claude Code** | `npx skills add` / `~/.claude/skills` | Native Subagents / Agent Teams | Full |
+| **Codex** | `npx skills add` / `~/.codex/skills` | Native Subagents | Full |
+| **Antigravity** | `npx skills add` / `~/.gemini/antigravity/skills` | Native `/swarm` & Subagents | Full |
+| **Cursor / Windsurf / Cline / Roo** | `install.sh` / `git clone` | Simulated Panel Passes (or Subagents) | Full |
+| **Gemini CLI / OpenCode / Copilot** | `install.sh` / `git clone` | Native or Simulated Panel Passes | Full |
+| **ChatGPT / Claude.ai / Gemini Web** | Paste `SKILL.md` URL | Simulated Panel Passes | — |
 
 ---
 

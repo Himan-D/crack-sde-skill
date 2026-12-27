@@ -2,6 +2,7 @@
 """Zero-dependency CLI for crack-sde-skill: stats, topic picker, and sprint planner."""
 
 import argparse
+import json
 import random
 import re
 from pathlib import Path
@@ -70,11 +71,10 @@ def load_domains():
     return domains
 
 
-def cmd_stats(_args):
+def cmd_stats(args):
     domains = load_domains()
+    rows = []
     total = p0 = p1 = p2 = 0
-    print(f"{'Domain':<52} {'Items':>5} {'P0':>4} {'P1':>4} {'P2':>4}")
-    print("-" * 73)
     for d in sorted(domains, key=lambda x: int(x["name"].split(".")[0])):
         c = len(d["items"])
         c0 = sum(1 for i in d["items"] if i["priority"] == "P0")
@@ -84,7 +84,14 @@ def cmd_stats(_args):
         p0 += c0
         p1 += c1
         p2 += c2
-        print(f"{d['name'][:51]:<52} {c:>5} {c0:>4} {c1:>4} {c2:>4}")
+        rows.append({"domain": d["name"], "items": c, "P0": c0, "P1": c1, "P2": c2})
+    if getattr(args, "json", False):
+        print(json.dumps({"total": {"items": total, "P0": p0, "P1": p1, "P2": p2}, "domains": rows}, indent=2))
+        return
+    print(f"{'Domain':<52} {'Items':>5} {'P0':>4} {'P1':>4} {'P2':>4}")
+    print("-" * 73)
+    for r in rows:
+        print(f"{r['domain'][:51]:<52} {r['items']:>5} {r['P0']:>4} {r['P1']:>4} {r['P2']:>4}")
     print("-" * 73)
     print(f"{'TOTAL':<52} {total:>5} {p0:>4} {p1:>4} {p2:>4}")
 
@@ -102,11 +109,50 @@ def cmd_pick(args):
                 continue
             pool.append((d["name"], item["priority"], item["title"]))
     if not pool:
+        print("[]" if getattr(args, "json", False) else "No matching topics found.")
+        return
+    picks = random.sample(pool, min(args.n, len(pool)))
+    if getattr(args, "json", False):
+        print(json.dumps([{"domain": dom, "priority": prio, "topic": title} for dom, prio, title in picks], indent=2))
+        return
+    for dom, prio, title in picks:
+        print(f"- [{prio}] {title}  ({dom})")
+
+
+def cmd_drill(args):
+    domains = load_domains()
+    pool = []
+    for d in domains:
+        if args.domain and args.domain.lower() not in d["name"].lower():
+            continue
+        for item in d["items"]:
+            if not item["is_header"] and item["priority"] == args.priority.upper():
+                pool.append((d["name"], item["title"]))
+    if not pool:
         print("No matching topics found.")
         return
     picks = random.sample(pool, min(args.n, len(pool)))
-    for dom, prio, title in picks:
-        print(f"- [{prio}] {title}  ({dom})")
+    print("6-Point Check: 1-2 min pitch | when NOT to use | trade-offs | failure modes | code/diagram | follow-ups\n")
+    weak = []
+    for idx, (dom, title) in enumerate(picks, 1):
+        print(f"[{idx}/{len(picks)}] {title}  ({dom})")
+        while True:
+            raw = input("  Self-rate 0-4 (or q to quit): ").strip().lower()
+            if raw == "q":
+                break
+            if raw in {"0", "1", "2", "3", "4"}:
+                if int(raw) < 3:
+                    weak.append((title, dom, int(raw)))
+                break
+            print("  Enter 0, 1, 2, 3, 4, or q.")
+        if raw == "q":
+            break
+    if weak:
+        print("\nTopics below interview-ready bar (< 3) — drill these next:")
+        for title, dom, score in weak:
+            print(f"  - [{score}/4] {title} ({dom})")
+    else:
+        print("\nAll drilled topics scored 3+ (Interview-Ready)!")
 
 
 def cmd_plan(args):
@@ -180,13 +226,22 @@ def main():
     parser = argparse.ArgumentParser(description="crack-sde-skill roadmap CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("stats", help="Show domain and P0/P1/P2 counts").set_defaults(func=cmd_stats)
+    p_stats = sub.add_parser("stats", help="Show domain and P0/P1/P2 counts")
+    p_stats.add_argument("--json", action="store_true", help="Output JSON")
+    p_stats.set_defaults(func=cmd_stats)
 
     p_pick = sub.add_parser("pick", help="Pick random drill topics")
     p_pick.add_argument("--domain", help="Filter by domain substring")
     p_pick.add_argument("--priority", default="P0", choices=["P0", "P1", "P2"])
     p_pick.add_argument("-n", type=int, default=5, help="Number of topics")
+    p_pick.add_argument("--json", action="store_true", help="Output JSON")
     p_pick.set_defaults(func=cmd_pick)
+
+    p_drill = sub.add_parser("drill", help="Interactive 0-4 readiness flashcard drill")
+    p_drill.add_argument("--domain", help="Filter by domain substring")
+    p_drill.add_argument("--priority", default="P0", choices=["P0", "P1", "P2"])
+    p_drill.add_argument("-n", type=int, default=5, help="Number of topics")
+    p_drill.set_defaults(func=cmd_drill)
 
     p_plan = sub.add_parser("plan", help="Generate a P0-first sprint plan")
     p_plan.add_argument("--role", default="backend", choices=sorted(ROLE_DOMAINS.keys()))
