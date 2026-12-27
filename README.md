@@ -19,14 +19,46 @@ Distilled from the 4.9k★ [SDE-Interview-and-Prep-Roadmap](https://github.com/a
 npx skills add Himan-D/crack-sde-skill
 ```
 
-### Option 2: One-Line Installer (auto-detects Claude, Codex, Cursor, Antigravity)
+### Option 2: One-Line Installer (auto-detects your installed agents)
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Himan-D/crack-sde-skill/main/scripts/install.sh | bash
 ```
 
-### Option 3: Zero-Install (Any Chat LLM / Web Agent)
-Paste [`SKILL.md`](SKILL.md) (or its raw URL) into ChatGPT, Claude, Gemini, or your agent's system prompt and say:
-> *"Use this skill. Mock interview me for a Senior Backend / AI Engineer role."*
+### Option 3: Agent-Specific Commands
+```bash
+# Universal (AgentSkills.io standard — OpenCode, Antigravity, etc.)
+git clone --depth 1 https://github.com/Himan-D/crack-sde-skill.git ~/.agents/skills/crack-sde
+
+# Claude Code
+git clone --depth 1 https://github.com/Himan-D/crack-sde-skill.git ~/.claude/skills/crack-sde
+
+# Codex
+git clone --depth 1 https://github.com/Himan-D/crack-sde-skill.git ~/.codex/skills/crack-sde
+
+# Cursor
+git clone --depth 1 https://github.com/Himan-D/crack-sde-skill.git ~/.cursor/skills/crack-sde
+
+# Antigravity
+git clone --depth 1 https://github.com/Himan-D/crack-sde-skill.git ~/.gemini/antigravity/skills/crack-sde
+
+# Gemini CLI
+git clone --depth 1 https://github.com/Himan-D/crack-sde-skill.git ~/.gemini/skills/crack-sde
+
+# Windsurf
+git clone --depth 1 https://github.com/Himan-D/crack-sde-skill.git ~/.codeium/windsurf/skills/crack-sde
+
+# OpenCode
+git clone --depth 1 https://github.com/Himan-D/crack-sde-skill.git ~/.config/opencode/skills/crack-sde
+
+# Cline / Roo Code / GitHub Copilot
+git clone --depth 1 https://github.com/Himan-D/crack-sde-skill.git ~/.cline/skills/crack-sde
+git clone --depth 1 https://github.com/Himan-D/crack-sde-skill.git ~/.roo/skills/crack-sde
+git clone --depth 1 https://github.com/Himan-D/crack-sde-skill.git ~/.copilot/skills/crack-sde
+```
+
+### Option 4: Zero-Install (Any Web / Chat LLM: ChatGPT, Claude.ai, Gemini, Perplexity)
+Paste [`SKILL.md`](SKILL.md) (or its raw URL) into any chat and say:
+> *"Read https://raw.githubusercontent.com/Himan-D/crack-sde-skill/main/SKILL.md and mock interview me for a Senior Backend / AI Engineer role."*
 
 ---
 

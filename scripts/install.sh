@@ -11,6 +11,12 @@ TARGETS=(
   "$HOME/.codex/skills"
   "$HOME/.cursor/skills"
   "$HOME/.gemini/antigravity/skills"
+  "$HOME/.gemini/skills"
+  "$HOME/.codeium/windsurf/skills"
+  "$HOME/.config/opencode/skills"
+  "$HOME/.cline/skills"
+  "$HOME/.roo/skills"
+  "$HOME/.copilot/skills"
 )
 
 TMP_DIR="$(mktemp -d)"
